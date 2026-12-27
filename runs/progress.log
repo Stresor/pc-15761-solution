@@ -1,0 +1,172 @@
+[23:33:07] slab_unif_w15_L25: 20s  censored=0  mean_t=378.882 +/- 1.893  n=50000
+[23:34:08] slab_unif_w15_L50: 61s  censored=0  mean_t=1252.906 +/- 6.418  n=50000
+[23:38:27] slab_unif_w15_L100: 259s  censored=0  mean_t=4297.783 +/- 22.139  n=50000
+[23:43:14] slab_unif_w15_L200: 287s  censored=0  mean_t=15114.157 +/- 124.714  n=20000
+[00:00:13] slab_unif_w15_L400: 1019s  censored=0  mean_t=55088.041 +/- 448.237  n=20000
+[00:18:00] slab_unif_w15_L800: 1068s  censored=0  mean_t=201607.461 +/- 2333.191  n=10000
+[00:18:16] sq_r30_L16: 16s  censored=0  mean_t=27.575 +/- 0.104  n=100000
+[00:19:05] sq_r30_L32: 49s  censored=0  mean_t=86.892 +/- 0.335  n=100000
+[00:21:31] sq_r30_L64: 146s  censored=0  mean_t=286.669 +/- 1.127  n=100000
+[00:29:44] sq_r30_L128: 492s  censored=0  mean_t=985.103 +/- 3.924  n=100000
+[00:42:09] zz_test_levy: 0s  censored=0  mean_t=136.121 +/- 9.317  n=5000
+[00:42:45] slab_unif_w15_L25: exists, skipping
+[00:42:45] slab_unif_w15_L50: exists, skipping
+[00:42:45] slab_unif_w15_L100: exists, skipping
+[00:42:45] slab_unif_w15_L200: exists, skipping
+[00:42:45] slab_unif_w15_L400: exists, skipping
+[00:42:45] slab_unif_w15_L800: exists, skipping
+[00:42:45] sq_r30_L16: exists, skipping
+[00:42:45] sq_r30_L32: exists, skipping
+[00:42:45] sq_r30_L64: exists, skipping
+[00:42:45] sq_r30_L128: exists, skipping
+[00:56:11] sq_r30_L256: 805s  censored=0  mean_t=3475.106 +/- 19.703  n=50000
+[00:56:33] slab_norm_w15_L25: 22s  censored=0  mean_t=68.078 +/- 0.466  n=200000
+[00:57:03] slab_norm_w15_L50: 30s  censored=0  mean_t=130.648 +/- 1.228  n=200000
+[00:58:01] slab_norm_w15_L100: 57s  censored=0  mean_t=249.172 +/- 3.180  n=200000
+[00:59:27] slab_norm_w15_L200: 86s  censored=0  mean_t=479.988 +/- 8.412  n=200000
+[01:02:14] slab_norm_w15_L400: 167s  censored=0  mean_t=948.747 +/- 22.679  n=200000
+[01:06:46] slab_norm_w15_L800: 273s  censored=0  mean_t=2027.903 +/- 64.286  n=200000
+[01:06:58] slab_norm_w06_L25: 12s  censored=0  mean_t=41.072 +/- 0.456  n=200000
+[01:07:10] slab_norm_w20_L25: 11s  censored=0  mean_t=93.127 +/- 0.541  n=200000
+[01:07:29] slab_norm_w06_L50: 19s  censored=0  mean_t=79.286 +/- 1.230  n=200000
+[01:07:48] slab_norm_w20_L50: 20s  censored=0  mean_t=178.215 +/- 1.390  n=200000
+[01:08:22] slab_norm_w06_L100: 34s  censored=0  mean_t=163.291 +/- 3.462  n=200000
+[01:08:55] slab_norm_w20_L100: 32s  censored=0  mean_t=341.960 +/- 3.607  n=200000
+[01:10:05] slab_norm_w06_L200: 70s  censored=0  mean_t=304.554 +/- 9.055  n=200000
+[01:10:57] slab_norm_w20_L200: 52s  censored=0  mean_t=655.695 +/- 9.416  n=200000
+[01:14:47] slab_norm_w06_L400: 230s  censored=0  mean_t=641.595 +/- 27.200  n=200000
+[01:16:18] slab_norm_w20_L400: 91s  censored=0  mean_t=1299.256 +/- 25.342  n=200000
+[01:24:09] slab_unif_w01_L25: 471s  censored=0  mean_t=1672.654 +/- 14.366  n=20000
+[01:56:18] slab_unif_w01_L50: 1928s  censored=0  mean_t=6702.147 +/- 56.037  n=20000
+[01:59:05] slab_unif_w15_L25: exists, skipping
+[01:59:05] slab_unif_w15_L50: exists, skipping
+[01:59:05] slab_unif_w15_L100: exists, skipping
+[01:59:05] slab_unif_w15_L200: exists, skipping
+[01:59:05] slab_unif_w15_L400: exists, skipping
+[01:59:05] slab_unif_w15_L800: exists, skipping
+[01:59:05] sq_r30_L16: exists, skipping
+[01:59:05] sq_r30_L32: exists, skipping
+[01:59:05] sq_r30_L64: exists, skipping
+[01:59:05] sq_r30_L128: exists, skipping
+[01:59:05] sq_r30_L256: exists, skipping
+[01:59:05] slab_norm_w15_L25: exists, skipping
+[01:59:05] slab_norm_w15_L50: exists, skipping
+[01:59:05] slab_norm_w15_L100: exists, skipping
+[01:59:05] slab_norm_w15_L200: exists, skipping
+[01:59:05] slab_norm_w15_L400: exists, skipping
+[01:59:05] slab_norm_w15_L800: exists, skipping
+[01:59:05] slab_norm_w06_L25: exists, skipping
+[01:59:05] slab_norm_w20_L25: exists, skipping
+[01:59:05] slab_norm_w06_L50: exists, skipping
+[01:59:05] slab_norm_w20_L50: exists, skipping
+[01:59:05] slab_norm_w06_L100: exists, skipping
+[01:59:05] slab_norm_w20_L100: exists, skipping
+[01:59:05] slab_norm_w06_L200: exists, skipping
+[01:59:05] slab_norm_w20_L200: exists, skipping
+[01:59:05] slab_norm_w06_L400: exists, skipping
+[01:59:05] slab_norm_w20_L400: exists, skipping
+[01:59:05] slab_unif_w01_L25: exists, skipping
+[01:59:05] slab_unif_w01_L50: exists, skipping
+[03:02:49] slab_unif_w01_L100: 3824s  censored=0  mean_t=27006.572 +/- 315.980  n=10000
+[04:57:46] slab_unif_w01_L200: 6897s  censored=0  mean_t=111110.121 +/- 1870.818  n=5000
+[04:59:14] slab_unif_w06_L50: 88s  censored=0  mean_t=1967.547 +/- 16.280  n=20000
+[04:59:34] slab_unif_w20_L50: 19s  censored=0  mean_t=1198.941 +/- 9.613  n=20000
+[05:04:51] slab_unif_w06_L100: 317s  censored=0  mean_t=7314.732 +/- 60.778  n=20000
+[05:05:52] slab_unif_w20_L100: 61s  censored=0  mean_t=3969.044 +/- 31.941  n=20000
+[05:25:51] slab_unif_w06_L200: 1199s  censored=0  mean_t=27904.906 +/- 230.414  n=20000
+[05:29:11] slab_unif_w20_L200: 200s  censored=0  mean_t=13762.781 +/- 113.554  n=20000
+[05:29:28] slab_iso_w15_L25: 17s  censored=0  mean_t=69.678 +/- 0.724  n=200000
+[05:29:48] slab_iso_w15_L50: 21s  censored=0  mean_t=131.805 +/- 1.230  n=200000
+[05:30:26] slab_iso_w15_L100: 37s  censored=0  mean_t=266.666 +/- 3.880  n=200000
+[05:31:18] slab_iso_w15_L200: 52s  censored=0  mean_t=541.247 +/- 9.163  n=200000
+[05:32:54] slab_iso_w15_L400: 96s  censored=0  mean_t=1127.650 +/- 25.208  n=200000
+[05:36:36] slab_iso_w15_L800: 222s  censored=0  mean_t=2259.488 +/- 67.537  n=200000
+[05:36:49] slab_iso_w06_L50: 13s  censored=0  mean_t=61.355 +/- 1.086  n=200000
+[05:37:14] slab_iso_w06_L100: 25s  censored=0  mean_t=118.197 +/- 2.955  n=200000
+[05:38:13] slab_iso_w06_L200: 59s  censored=0  mean_t=234.596 +/- 7.773  n=200000
+[05:41:00] slab_iso_w06_L400: 167s  censored=0  mean_t=500.872 +/- 23.642  n=200000
+[05:43:51] flights_slab_w15: 170s  censored=0  mean_t=248.117 +/- 1.422  n=1000000
+[05:49:23] flights_slab_w01: 332s  censored=0  mean_t=116.329 +/- 6.098  n=200000
+[05:52:17] flights_sq_r30: 175s  censored=0  mean_t=286.903 +/- 0.792  n=200000
+[05:52:20] levy2_inj_X100: 2s  censored=0  mean_t=65.982 +/- 0.235  n=1000000
+[05:52:36] levy2_unif_X100: 16s  censored=0  mean_t=482.925 +/- 0.531  n=1000000
+[05:52:40] levy3_inj_X100: 5s  censored=0  mean_t=89.192 +/- 0.392  n=1000000
+[05:52:47] levy2_inj_X300: 7s  censored=0  mean_t=175.084 +/- 1.021  n=1000000
+[05:54:18] levy2_unif_X300: 90s  censored=0  mean_t=3243.374 +/- 3.694  n=1000000
+[05:54:34] levy3_inj_X300: 16s  censored=0  mean_t=267.614 +/- 2.006  n=1000000
+[05:55:07] levy2_inj_X1000: 33s  censored=0  mean_t=520.101 +/- 5.245  n=1000000
+[06:08:55] levy2_unif_X1000: 828s  censored=0  mean_t=28317.218 +/- 32.794  n=1000000
+[06:10:39] levy3_inj_X1000: 104s  censored=0  mean_t=881.014 +/- 12.072  n=1000000
+[06:13:55] levy2_inj_X3000: 196s  censored=0  mean_t=1453.089 +/- 24.330  n=1000000
+[07:59:43] levy2_unif_X3000: 6348s  censored=0  mean_t=213718.846 +/- 248.823  n=1000000
+[08:09:42] levy3_inj_X3000: 599s  censored=0  mean_t=2649.227 +/- 63.070  n=1000000
+[08:30:57] levy2_inj_X10000: 1275s  censored=0  mean_t=4645.610 +/- 137.161  n=1000000
+[09:43:36] slab_unif_w15_L25: exists, skipping
+[09:43:36] slab_unif_w15_L50: exists, skipping
+[09:43:36] slab_unif_w15_L100: exists, skipping
+[09:43:36] slab_unif_w15_L200: exists, skipping
+[09:43:36] slab_unif_w15_L400: exists, skipping
+[09:43:36] slab_unif_w15_L800: exists, skipping
+[09:43:36] sq_r30_L16: exists, skipping
+[09:43:36] sq_r30_L32: exists, skipping
+[09:43:36] sq_r30_L64: exists, skipping
+[09:43:36] sq_r30_L128: exists, skipping
+[09:43:36] sq_r30_L256: exists, skipping
+[09:43:36] slab_norm_w15_L25: exists, skipping
+[09:43:36] slab_norm_w15_L50: exists, skipping
+[09:43:36] slab_norm_w15_L100: exists, skipping
+[09:43:36] slab_norm_w15_L200: exists, skipping
+[09:43:36] slab_norm_w15_L400: exists, skipping
+[09:43:36] slab_norm_w15_L800: exists, skipping
+[09:43:36] slab_norm_w06_L25: exists, skipping
+[09:43:36] slab_norm_w20_L25: exists, skipping
+[09:43:36] slab_norm_w06_L50: exists, skipping
+[09:43:36] slab_norm_w20_L50: exists, skipping
+[09:43:36] slab_norm_w06_L100: exists, skipping
+[09:43:36] slab_norm_w20_L100: exists, skipping
+[09:43:36] slab_norm_w06_L200: exists, skipping
+[09:43:36] slab_norm_w20_L200: exists, skipping
+[09:43:36] slab_norm_w06_L400: exists, skipping
+[09:43:36] slab_norm_w20_L400: exists, skipping
+[09:43:36] slab_unif_w01_L25: exists, skipping
+[09:43:36] slab_unif_w01_L50: exists, skipping
+[09:43:36] slab_unif_w01_L100: exists, skipping
+[09:43:36] slab_unif_w01_L200: exists, skipping
+[09:43:36] slab_unif_w06_L50: exists, skipping
+[09:43:36] slab_unif_w20_L50: exists, skipping
+[09:43:36] slab_unif_w06_L100: exists, skipping
+[09:43:36] slab_unif_w20_L100: exists, skipping
+[09:43:36] slab_unif_w06_L200: exists, skipping
+[09:43:36] slab_unif_w20_L200: exists, skipping
+[09:43:36] slab_iso_w15_L25: exists, skipping
+[09:43:36] slab_iso_w15_L50: exists, skipping
+[09:43:36] slab_iso_w15_L100: exists, skipping
+[09:43:36] slab_iso_w15_L200: exists, skipping
+[09:43:36] slab_iso_w15_L400: exists, skipping
+[09:43:36] slab_iso_w15_L800: exists, skipping
+[09:43:36] slab_iso_w06_L50: exists, skipping
+[09:43:36] slab_iso_w06_L100: exists, skipping
+[09:43:36] slab_iso_w06_L200: exists, skipping
+[09:43:36] slab_iso_w06_L400: exists, skipping
+[09:43:36] flights_slab_w15: exists, skipping
+[09:43:36] flights_slab_w01: exists, skipping
+[09:43:36] flights_sq_r30: exists, skipping
+[09:43:36] levy2_inj_X100: exists, skipping
+[09:43:36] levy2_unif_X100: exists, skipping
+[09:43:36] levy3_inj_X100: exists, skipping
+[09:43:36] levy2_inj_X300: exists, skipping
+[09:43:36] levy2_unif_X300: exists, skipping
+[09:43:36] levy3_inj_X300: exists, skipping
+[09:43:36] levy2_inj_X1000: exists, skipping
+[09:43:36] levy2_unif_X1000: exists, skipping
+[09:43:36] levy3_inj_X1000: exists, skipping
+[09:43:36] levy2_inj_X3000: exists, skipping
+[09:43:36] levy2_unif_X3000: exists, skipping
+[09:43:36] levy3_inj_X3000: exists, skipping
+[09:43:36] levy2_inj_X10000: exists, skipping
+[12:06:38] levy3_inj_X10000: 8582s  censored=0  mean_t=9533.069 +/- 411.699  n=1000000
+[12:07:03] slab_norm_w01_L25: 25s  censored=0  mean_t=29.561 +/- 0.978  n=100000
+[12:07:54] slab_norm_w01_L50: 51s  censored=0  mean_t=59.243 +/- 3.009  n=100000
+[12:09:59] slab_norm_w01_L100: 125s  censored=0  mean_t=113.568 +/- 7.751  n=100000
+[12:17:11] slab_norm_w01_L200: 432s  censored=0  mean_t=265.849 +/- 23.706  n=100000
+[12:17:11] ALL DONE
