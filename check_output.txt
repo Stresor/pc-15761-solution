@@ -1,0 +1,18 @@
+﻿=== test_reference.py ===
+reference vs ensemble mismatches: 0/60
+T reference=0.0333  T ensemble=0.0333
+
+=== test_verify3.py ===
+bit-identical mismatches: 0/200; tiny-diff: 0/200
+mean t_exit: replica=5.579988 ens=5.579988
+
+=== test_verify4.py ===
+t_exit: ref=5.5497 +- 0.2033   ens=5.5659 +- 0.2082   diff=+0.0162 (+0.06 sigma)
+ncoll: ref=4.7200 +- 0.1952   ens=4.7360 +- 0.2018   diff=+0.0160 (+0.06 sigma)
+P(t>  1): ref=0.7620  ens=0.7620  diff=+0.0000
+P(t>  2): ref=0.6110  ens=0.6110  diff=+0.0000
+P(t>  5): ref=0.3860  ens=0.3860  diff=+0.0000
+P(t> 10): ref=0.1740  ens=0.1740  diff=+0.0000
+P(t> 20): ref=0.0490  ens=0.0490  diff=+0.0000
+P(t> 40): ref=0.0010  ens=0.0030  diff=+0.0020
+
