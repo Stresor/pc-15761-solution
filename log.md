@@ -311,3 +311,17 @@ Remaining (updated Dec 26 02:15):
   paths (none found). git CLI absent on this machine -> publishing via
   the GitHub API (gh, auth = Stresor): public repository + single-commit
   upload, then the solution issue via gh issue create.
+- 28.12 00:50 Published. Public repository created and uploaded via the
+  GitHub contents API (git CLI absent on this machine):
+  https://github.com/Stresor/pc-15761-solution — 24 files (submission/ +
+  results.json + runs/progress.log); commit author = Stresor noreply email
+  (verified, no personal data exposed); home paths scrubbed from the six
+  staged .py copies. Solution issue posted under the user's account (gh,
+  auth = Stresor): https://github.com/OpenRSI-Foundation/physics-commons/
+  issues/11129, title as drafted (assertive headline; the open_part and
+  Notes fields in the body carry the conjecture caveat). Materials field
+  of github_issue_draft.md updated to the repo link; issue body generated
+  from the draft with the scaffolding lines stripped. Note: the project
+  folder was renamed mid-session by the user, PC-15761 ->
+  p15761_lorentz_gas_survival (no content changes). Staging dir
+  _gist_stage removed after upload verification.
