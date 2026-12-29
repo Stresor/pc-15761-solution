@@ -27,37 +27,42 @@ RUNS = os.path.join(HERE, "runs")
 OUT = os.path.join(HERE, "results.json")
 
 TAG_RE = re.compile(
-    r"^(slab_(unif|norm|iso)_w(\d+)_L(\d+)"
-    r"|sq_r(\d+)_L(\d+)"
-    r"|flights_slab_w(\d+)|flights_sq_r(\d+)"
-    r"|levy(\d+)_(inj|unif)_X(\d+))$")
+    r"^(?:slab_(?P<sf>unif|norm|iso)_w(?P<sw>\d+)_L(?P<sl>\d+)"
+    r"|sq_r(?P<sr>\d+)_L(?P<sz>\d+)"
+    r"|flights_slab_w(?P<fw>\d+)"
+    r"|flights_sq_r(?P<fr>\d+)"
+    r"|levy(?P<la>\d+)_(?P<le>inj|unif)_X(?P<lx>\d+))$")
 
 
 def parse_tag(tag):
     m = TAG_RE.match(tag)
     if not m:
         return None
-    if m.group(1):
-        return dict(family="slab_" + m.group(2), w=int(m.group(3)) / 10.0,
-                    L=int(m.group(4)), tag=tag)
-    if m.group(5):
-        return dict(family="square", r=int(m.group(5)) / 100.0,
-                    L=int(m.group(6)), tag=tag)
-    if m.group(7):
-        return dict(family="flights_slab", w=int(m.group(7)) / 10.0,
+    g = m.groupdict()
+    if g["sf"]:
+        return dict(family="slab_" + g["sf"], w=int(g["sw"]) / 10.0,
+                    L=int(g["sl"]), tag=tag)
+    if g["sr"]:
+        return dict(family="square", r=int(g["sr"]) / 100.0,
+                    L=int(g["sz"]), tag=tag)
+    if g["fw"]:
+        return dict(family="flights_slab", w=int(g["fw"]) / 10.0,
                     tag=tag)
-    if m.group(8):
-        return dict(family="flights_square", r=int(m.group(8)) / 100.0,
+    if g["fr"]:
+        return dict(family="flights_square", r=int(g["fr"]) / 100.0,
                     tag=tag)
-    return dict(family="levy", alpha=int(m.group(9)),
-                ensemble=m.group(10), X=int(m.group(11)), tag=tag)
+    return dict(family="levy", alpha=int(g["la"]),
+                ensemble=g["le"], X=int(g["lx"]), tag=tag)
 
 
 def load(tag):
     d = np.load(os.path.join(RUNS, tag + ".npz"), allow_pickle=True)
     meta = json.loads(str(d["meta"]))
-    out = dict(t_exit=d["t_exit"], side=d["side"], ncoll=d["ncoll"],
-               meta=meta)
+    out = dict(t_exit=d["t_exit"], side=d["side"], meta=meta)
+    if "ncoll" in d.files:
+        out["ncoll"] = d["ncoll"]
+    if "n_exit" in d.files:
+        out["n_exit"] = d["n_exit"]
     if "flight_hist" in d.files:
         out["flight_edges"] = d["flight_edges"]
         out["flight_hist"] = d["flight_hist"]
@@ -89,15 +94,18 @@ def fit_P(grid, P):
         return None
     t, lp = grid[w], np.log(P[w])
     res = {}
-    # exponential: lnP = a - t/ts
+    # exponential: lnP = a - t/ts  (free amplitude a)
+    ts_exp, a_exp = None, float(np.max(lp))
     try:
         A = np.vstack([np.ones_like(t), t]).T
         c, *_ = np.linalg.lstsq(A, lp, rcond=None)
         res["exp"] = dict(rmse=float(np.sqrt(np.mean((A @ c - lp) ** 2))),
                           ts=float(1.0 / max(-c[1], 1e-12)))
+        a_exp = float(c[0])
+        ts_exp = float(1.0 / max(-c[1], 1e-12))
     except Exception:
         pass
-    # power law: lnP = a - theta ln t
+    # power law: lnP = a - theta ln t  (free amplitude a)
     try:
         A = np.vstack([np.ones_like(t), np.log(t)]).T
         c, *_ = np.linalg.lstsq(A, lp, rcond=None)
@@ -105,15 +113,18 @@ def fit_P(grid, P):
                           theta=float(-c[1]))
     except Exception:
         pass
-    # stretched: lnP = a - (t/ts)^beta
+    # stretched: lnP = a - (t/ts)^beta  (free amplitude a, matched to the
+    # exponential -- NOT pinned at P(0)=0.999.  The pinned amplitude was the
+    # convention artifact behind the retracted "exponential best at L>=128"
+    # claim; see solution.md §4.4.  Starts from the exponential solution.)
     try:
-        def stretch(tt, ts, beta):
-            return np.log(0.999) - (tt / ts) ** beta
-        p0 = [np.median(t), 0.8]
-        popt, _ = curve_fit(stretch, t, lp, p0=p0, maxfev=20000)
+        def stretch(tt, a, ts, beta):
+            return a - (tt / ts) ** beta
+        ts0 = ts_exp if ts_exp else float(np.median(t))
+        popt, _ = curve_fit(stretch, t, lp, p0=[a_exp, ts0, 0.9], maxfev=20000)
         rmse = float(np.sqrt(np.mean((stretch(t, *popt) - lp) ** 2)))
-        res["stretch"] = dict(rmse=rmse, ts=float(popt[0]),
-                              beta=float(popt[1]))
+        res["stretch"] = dict(rmse=rmse, ts=float(popt[1]),
+                              beta=float(popt[2]), a=float(popt[0]))
     except Exception:
         pass
     return res
