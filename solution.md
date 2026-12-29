@@ -29,19 +29,24 @@ slab from the boundary, scattering observables).
 
 ## 1. Summary of answers
 
-**(i) Yes — P(t) remains exponential at fixed L over the bulk range.** For the
-infinite-horizon triangular-lattice slab (w = 1.5, infinite horizon) and uniform
-initial condition, a single exponential fits P(t) with rmse ~0.01 in ln P, and
-the fitted rate is flat (drifts ≲6%) as P decreases from 0.8 down to ~2×10⁻³
-(N = 5×10⁴) and ~10⁻³ (N = 4×10⁵). Below P ~ 10⁻³ the local rate slows
-systematically (ts: 1516 → 1835 → 4097 as P: 10⁻³ → 2×10⁻⁴ → 4×10⁻⁵): a
-subdominant corridor-trapped residual with heavy-tailed trapping times becomes
-visible, but it carries little mass (top 1% of lifetimes = 6.4% of the total).
-Mild non-exponential structure is confined to (a) an early fast transient from
-initial conditions close to the absorbing walls and fast channel states, and
-(b) this deep-tail residual. The anomalous infinite-horizon physics does
-**not** show up as a qualitatively different *shape* of P(t) at fixed L; it
-shows up in the **L-dependence of the rate**.
+**(i) Over the bulk range, yes — P(t) is near-exponential at fixed L (stretched
+β ≈ 0.95–0.99; a pure exponential is an excellent approximation); but the open
+slab carries a corridor-induced heavy tail, so its population mean exit time
+diverges (logarithmically) and the t→∞ escape rate is 0.** For the
+infinite-horizon triangular-lattice slab (w = 1.5) and uniform initial
+condition, a single exponential fits P(t) with rmse ~0.01 in ln P over the
+bulk, and the fitted rate is flat (drifts ≲6%) as P decreases from 0.8 down to
+~2×10⁻³ (N = 5×10⁴; a N = 4×10⁵ probe reaches ~10⁻⁵). The y-periodic vertical
+channels (open width dx−2 ≈ 1.03, ~34% of the area at w = 1.5) trap particles
+with near-zero x-velocity, giving a heavy power-law-like tail: below P ~ 4×10⁻⁴
+a power law beats an exponential fit and the local rate slows (ts/τ̄:
+1.23 → 1.51 → 3.42 as P: 10⁻³ → 10⁻⁵; §4.1). The tail P(t) ≳ C/t is
+non-integrable, so the population mean exit time diverges (logarithmically) and
+the asymptotic rate is 0; the tabulated τ̄ is a **finite-N truncated sample
+mean**, and §4.1 reports finite-window rates and truncated means E[t|t<T]
+instead of a converged population mean. The infinite-horizon physics does
+**not** change the *bulk* shape of P(t) at fixed L; it shows up in the
+**L-dependence of the rate** and in the deep-tail / mean behaviour.
 
 **(ii) The 1/L² scaling is modified by a logarithmic factor: the family
 γ(L) = A·L⁻²·(ln L)^p is strongly supported, and γ ~ ln L / L² (p = 1) is the
@@ -51,6 +56,9 @@ conjecture, not a proven law.** A pure L⁻² law is decisively rejected
 the exact exponent is not resolved: p ≈ 0.9–1.3 depending on the fit
 (p = 0.90 over L = 25…800 for the uniform-IC slab; p = 1 is the best simple
 model for the absorbing square of the problem, L = 16–256, free p = 1.03).
+The exponents are robust to the rate observable: refits with γ replaced by the
+finite-window ln P slope (≈0.75×1/τ̄ for the square, ≈0.85× for the slab)
+reproduce b and p within errors (§4.2, §4.4).
 This is consistent with the hydrodynamic argument γ ≈ π² D/X² for the slab
 (γ ≈ 2π² D/L² for the square box) with a scale-dependent diffusivity
 D(L) ∝ ln L — the fingerprint of the superdiffusive MSD ~ t ln t. The
@@ -87,12 +95,19 @@ r < 1/2 (diagonal corridors for r < 1/(2√2)).
 **Observables.**
 * P(t) = Pr[t_exit > t], uniform initial condition in the allowed region
   (rejection-sampled off the disks).
-* γ(L) = 1/τ(L), τ = ⟨t_exit⟩ (and the asymptotic rate from tail fits of P(t)).
+* γ(L) ≡ 1/τ̄(L), the reciprocal of the **sample mean** exit time
+  τ̄ = ⟨t_exit⟩. This is a finite-window observable, distinct from the
+  asymptotic escape rate lim_{t→∞}(−d ln P/dt): for the open slab (y-periodic,
+  open vertical channels) the latter is 0 and the population mean diverges
+  (§4.1), while for the square box (four absorbing walls) the population mean
+  is finite. We also report truncated means E[t|t<T] and windowed ln P slopes;
+  the family exponents are robust to this choice (§4.2, §4.4).
 * Injection-ensemble transmission T and residence time τ (comparison with
   Larralde et al.).
 * Free-flight distribution p(r) (accumulated per collision).
 * Effective diffusion D_eff = γ L²/(2π²) (square box [0,L]², slowest Dirichlet
-  mode 2π²/L²) or γ X²/π² (slab [0,X], effectively 1D in x, mode π²/X²).
+  mode 2π²/L²) or γ X²/π² (slab [0,X], effectively 1D in x, mode π²/X²),
+  with γ = 1/τ̄ as above (mean-time based).
 
 ---
 
@@ -128,27 +143,53 @@ Event-driven particle tracking, ensemble-vectorised in NumPy:
 
 ### 4.1 Time dependence of P(t) at fixed L (question i)
 
-Slab, w = 1.5 (infinite horizon), uniform IC, N = 5×10⁴:
+Slab, w = 1.5 (infinite horizon), uniform IC, N = 5×10⁴. τ̄ is the **sample**
+mean exit time; for the open slab its population value diverges (deep-tail
+probe below), so τ̄ ± sem is a finite-N quantity, not a converged mean.
 
-| L | τ = ⟨t_exit⟩ | median | best fit of P(t) | deep-tail rate drift |
+| L | τ̄ ± sem | median | bulk fit of P(t) | rate drift |
 |---|---|---|---|---|
-| 25 | 378.9 ± 1.9 | 239 | exponential, rmse 0.010 | ts: 421→430 (P: 0.5→0.002) |
-| 50 | 1252.9 ± 6.4 | 770 | exponential, rmse 0.012 | ts: 1403→1486 (drift +6%) |
-| 100 | 4297.8 ± 22.1 | 2608 | exponential, rmse 0.013 | ts: 4923→4963 (flat) |
+| 25 | 378.9 ± 1.9 | 239 | stretched β≈0.98, rmse 0.006 | ts: 421→430 (P: 0.5→0.002) |
+| 50 | 1252.9 ± 6.4 | 770 | stretched β≈0.97, rmse 0.007 | ts: 1403→1486 (drift +6%) |
+| 100 | 4297.8 ± 22.1 | 2608 | stretched β≈0.99, rmse 0.011 | ts: 4923→4963 (flat) |
 
-* Exponential beats stretched-exponential (β ≈ 0.88, rmse 0.034–0.046) and
-  power law (rmse ~0.4) by a factor 3–8 in rmse(ln P) over the full range.
-* Windowed exponential fits (P ∈ [0.8,0.2], [0.2,0.05], [0.05,0.01],
-  [0.01,0.002]) give a **constant rate** within ≲6%: no separate slow
-  corridor-trapped component is resolved down to P ~ 2×10⁻³.
+* **Bulk shape.** Over P ∈ [0.8, 2×10⁻³] P(t) is near-exponential: a stretched
+  exponential with β = 0.95–0.99 fits to rmse ~0.01 in ln P, and a pure
+  exponential is an excellent approximation (rmse ~0.01–0.02). With a **matched
+  amplitude convention** (both models fit with free amplitude) the stretched
+  form is marginally better at every L (L = 50, P ∈ [0.02,0.8]: rmse 0.0073 vs
+  0.0115); an earlier claim that the exponential beats the stretched form "by a
+  factor 3–8" came from pinning the stretched amplitude at P(0) = 0.999 and is
+  retracted (§4.4). A pure power law is far worse over the bulk (rmse ~0.4) —
+  there is no power-law regime at fixed L in the bulk. The bulk rate is flat to
+  ≲6% over this range.
 * **High-N deep-tail probe (N = 4×10⁵, L = 50)** extends the fit to P ~ 10⁻⁵
-  (t up to 1.4×10⁵). The rate stays constant (ts = 1415–1475, drift < 5%)
-  down to P ~ 2×10⁻³, then **slows systematically** in the deep tail:
-  ts = 1516 (P ~ 10⁻³) → 1835 (P ~ 2×10⁻⁴) → 4097 (P ~ 4×10⁻⁵).
-  This is the corridor-trapped residual: a subdominant slowly-decaying
-  component consistent with a heavy-tailed trapping-time distribution
-  (Lévy-flight analogy, p(n) ~ n^{−3/2}). The mean is still bulk-dominated
-  (top 1% of lifetimes carry 6.4% of the mass; mean 1250 vs median 770).
+  (t up to 1.4×10⁵, max/τ̄ ≈ 115). The exponential-like bulk rate holds
+  (ts/τ̄ = 1.13–1.18) down to P ~ 2×10⁻³; below that a **power law beats the
+  exponential** and the local rate slows (fix_deeptail_fit.py):
+
+  | P-window | ts/τ̄ | θ (P ~ t^{−θ}) | rmse exp | rmse pow | better |
+  |---|---|---|---|---|---|
+  | 0.2–0.8 | 1.13 | 0.5 | 0.010 | 0.108 | exp |
+  | 2×10⁻³–10⁻² | 1.18 | 5.1 | 0.006 | 0.019 | exp |
+  | 4×10⁻⁴–2×10⁻³ | 1.23 | 6.5 | 0.015 | 0.009 | pow |
+  | 8×10⁻⁵–4×10⁻⁴ | 1.51 | 6.7 | 0.029 | 0.022 | pow |
+  | 10⁻⁵–8×10⁻⁵ | 3.42 | 4.2 | 0.120 | 0.097 | pow |
+
+  The crossover at P ~ 4×10⁻⁴ is the corridor-trapped tail. The y-periodic
+  vertical channels (open width dx−2 ≈ 1.03, ~34% of the area at w = 1.5) trap
+  particles with near-zero x-velocity, which circulate along a channel and reach
+  an absorbing wall only after a long time. A tail P(t) ≳ C/t is non-integrable,
+  so the **population mean exit time diverges (logarithmically) and the t→∞
+  escape rate is 0**. The asymptotic P ~ C/t regime lies below the probe's depth
+  (~3 exits under P = 10⁻⁵), so only finite-window rates are quoted.
+* **τ̄ is a truncated mean.** Consistently, the sample truncated means keep
+  growing with the cut-off and never plateau below τ̄ (L = 800:
+  E[t|t<τ̄] = 6.9×10⁴ → E[t|t<5τ̄] = 1.9×10⁵ → E[t|t<10τ̄] = 2.0×10⁵, vs
+  τ̄ = 2.0×10⁵), the SEM is inflated over the i.i.d. value (1.16% vs
+  1/√N = 1.0% at L = 800), and single lifetimes reach 10–35 τ̄. We therefore
+  report finite-window rates and truncated means rather than a converged
+  τ̄ ± sem as a population mean.
 * Systematic pattern: P(t) lies slightly **below** exp(−t/τ̄) at early times
   (t ≲ 0.4τ̄) and **above** it at late times — the signature of a multi-scale
   mixture (fast near-wall/channel particles + slow bulk). The bulk rate time
@@ -161,7 +202,7 @@ Slab, w = 1.5 (infinite horizon), uniform IC, N = 5×10⁴:
 
 Slab, uniform IC:
 
-| L | X = L·dx | τ | γ = 1/τ | τ·ln(X)/X² | γ·X²/ln X |
+| L | X = L·dx | τ̄ (sample mean) | γ = 1/τ̄ | τ̄·ln(X)/X² | γ·X²/ln X |
 |---|---|---|---|---|---|
 | 25 | 75.8 | 378.9 ± 1.9 | 2.639×10⁻³ | 0.286 | 3.50 |
 | 50 | 151.6 | 1252.9 ± 6.4 | 7.981×10⁻⁴ | 0.274 | 3.65 |
@@ -183,6 +224,14 @@ L = 25…800 (6 points): γ ∝ L^{−1.81±0.01}·
 equals −2 + p/ln L at L ≈ 150). Two-parameter fit of τ: τ ∝ L^{2.08}·(ln L)^{−1.27}
 ≈ L²/ln L, matching the hydrodynamic self-consistency prediction X² ~ D(τ)·τ
 with D ~ ln.
+
+The tabulated γ = 1/τ̄ uses the **sample** mean exit time; for the open slab
+(§4.1) the population mean diverges, so this is a finite-window observable. The
+scaling is nonetheless robust to the rate observable: refitting the family with γ
+replaced by the windowed ln P slope (≈0.80–0.87·(1/τ̄), nearly L-independent)
+gives b = 1.81–1.84 and p = 0.80–0.90 across P-windows [0.03,0.1], [0.01,0.03],
+[0.003,0.01] — the same L^{−1.81}(ln L)^{≈0.9} family, only the amplitude shifts
+by the nearly constant slope/mean ratio.
 
 Finite-horizon control (w = 0.1, uniform IC, N = 2×10⁴, reduced to 10⁴ (L = 100) and 5×10³ (L = 200) to bound runtime): γ ∝ L^{−2.017±0.006} (L = 25–200, 4 points) with log-correction exponent p = −0.07 ≈ 0 — a clean γ ~ L⁻², no logarithmic factor, as expected below the infinite-horizon threshold.  τ quadruples per doubling of L (ratios 4.01, 4.03, 4.11), and D_eff = γX²/π² = 0.125, 0.125, 0.124, 0.121 (X = L·dx, dx ≈ 1.82) — constant within 4% across the range, in contrast to the ln-divergent D_eff ≈ 0.38·ln X of the infinite-horizon slab (above) and 0.175·ln L of the square (§4.4).  This is the Fickian regime: γ = π²D/X² with a finite, L-independent diffusivity.
 Further infinite-horizon widths (uniform IC, N = 2×10⁴, L = 50–200): γ ∝ L^{−1.91±0.01}·(ln L)^{0.40} (w = 0.6) and γ ∝ L^{−1.76±0.02}·(ln L)^{1.10} (w = 2.0) — the same L⁻²(ln L)^p family as w = 1.5, with the correction exponent p growing monotonically with gap width (−0.07, 0.40, 0.90, 1.10 for w = 0.1, 0.6, 1.5, 2.0): wider corridors → longer channelled flights → stronger superdiffusive correction.  With only three points over a factor-4 range these families cannot resolve the logarithmic factor from a pure power law on their own; the six-point w = 1.5 family (L = 25–800) carries the p = 0.90 result.  An explicit model comparison over the six points (model_compare.py; log-space least squares + AICc, the same estimator as above) sharpens what "p = 0.90" does and does not establish: pure γ ∝ L⁻² is decisively rejected (ΔAICc +38.3, systematic residual arc up to 0.37 in ln γ), a free power law L^−1.81 is disfavoured (ΔAICc +20.6), p = 0.90 with free amplitude beats p = 1 fixed (ΔAICc +6.9 in its favour), and the fully free two-parameter fit wins outright (ΔAICc 0; its γ-space parameters b = 2.08, s = 1.27 are the τ-space fit τ ∝ L^2.08·(ln L)^−1.27 quoted above) — the logarithmic correction is strongly supported as a family, but six points do not pin down its exact exponent, and the asymptotic law remains a conjecture.
@@ -272,13 +321,13 @@ Transmission: §VI reports that T retains the normal-incidence peculiar behaviou
 L×L square box, disk radius r = 0.3 (infinite horizon), uniform bulk
 initial conditions, N = 10⁵ (5×10⁴ at L = 256):
 
-| L | τ ± sem | γ = 1/τ | D_eff = γL²/(2π²) | P(t) best fit |
-|---|---|---|---|---|
-| 16 | 27.58 ± 0.10 | 3.626×10⁻² | 0.4703 | stretched (β < 1); exp close |
-| 32 | 86.89 ± 0.33 | 1.151×10⁻² | 0.5970 | stretched; exp close |
-| 64 | 286.67 ± 1.13 | 3.488×10⁻³ | 0.7239 | stretched ≈ exp |
-| 128 | 985.10 ± 3.92 | 1.015×10⁻³ | 0.8426 | exponential |
-| 256 | 3475.11 ± 19.70 | 2.878×10⁻⁴ | 0.9554 | exponential |
+| L | τ̄ ± sem | γ = 1/τ̄ | D_eff = γL²/(2π²) |
+|---|---|---|---|
+| 16 | 27.58 ± 0.10 | 3.626×10⁻² | 0.4703 |
+| 32 | 86.89 ± 0.33 | 1.151×10⁻² | 0.5970 |
+| 64 | 286.67 ± 1.13 | 3.488×10⁻³ | 0.7239 |
+| 128 | 985.10 ± 3.92 | 1.015×10⁻³ | 0.8426 |
+| 256 | 3475.11 ± 19.70 | 2.878×10⁻⁴ | 0.9554 |
 
 D_eff(L) = γL²/(2π²) grows with L: a linear fit in ln L gives
 D_eff = 0.175·ln L − 0.012, and D_eff(256)/D_eff(16) = 2.03 against
@@ -297,11 +346,33 @@ logarithmic correction is supported but its exact form remains a conjecture;
 and it is this square family — not the larger slab range — that supports the
 square's γ law (the §4.2 slab fit is a different geometry).  The local τ
 exponents drift 1.66 → 1.82 over
-L = 16–256, slower than L² because D_eff itself grows.  P(t) at fixed
-L: the exponential fit is best for L ≥ 128 (rmse 0.043, 0.042 vs 0.048,
-0.057 for the stretched form); a mild stretched-exponential curvature
-remains at small L — the same pattern as the slab (fig3_square_tau.png,
-fig3b_square_survival.png).
+L = 16–256, slower than L² because D_eff itself grows.
+
+**P(t) shape — retraction.** The earlier claim that "the exponential fit is
+best for L ≥ 128" was an artifact of the amplitude convention: the exponential
+was fit with a free amplitude while the stretched form was pinned at
+P(0) = 0.999. With a **matched convention** (both amplitudes free) the stretched
+exponential fits better at **every** L, not just small L: for P ∈ [0.02,0.8] the
+rmse is 0.042 vs 0.022 (L = 256), 0.043 vs 0.019 (L = 128), 0.034 vs 0.010
+(L = 16), with β ≈ 0.88–0.91 (rising to β ≈ 0.95–1.05 in deeper windows). We
+withdraw the "exponential best at large L" statement; the square P(t) is a
+stretched exponential (β < 1) throughout, approaching exponential only in the
+deepest tail (fig3_square_tau.png, fig3b_square_survival.png).
+
+**Slope vs. 1/τ̄ (distinct observables).** γ = 1/τ̄ above is the reciprocal
+*mean* exit time. The square is a four-wall box, so its population mean is
+**finite** (y is bounded; the vertical channels terminate at the absorbing walls
+and act as escape lanes, not divergent corridors) — but the windowed ln P
+*slope* is a different, finite-window observable and is smaller:
+slope/(1/τ̄) = 0.75–0.78 across P ∈ [0.03,0.1] for every L (L = 128:
+7.6×10⁻⁴ ± 3×10⁻⁶ vs 1/τ̄ = 1.02×10⁻³; a resampling CI on the deeper window
+P ∈ [0.01,0.002], 7.5×10⁻⁴ ± 3×10⁻⁵, also excludes 1/τ̄). The slope below 1/τ̄
+reflects the stretched (β < 1) shape of P(t) — a pre-asymptotic effect, not a
+divergent mean. Crucially the *family exponent* is robust to this choice:
+fitting γ = A·L^{−b}(ln L)^p with the windowed slope instead of 1/τ̄ gives
+b = 1.757–1.762, p = 0.96–0.98 (vs b = 1.746 ± 0.019, p = 1.025 for 1/τ̄) —
+the L⁻²·log law is unchanged, only the amplitude shifts by the nearly
+L-independent slope/mean ratio.
 
 ### 4.5 Free-flight distribution p(r)
 
@@ -371,16 +442,20 @@ uniform-IC fits — p = 0.90 over L = 25…800 (slab), p = 1 the best simple mod
 (square) — are consistent with this, though the exact exponent is not pinned
 down (§4.2, §4.4).
 
-**Why P(t) is exponential over the bulk range — conjecturally.** A leading
-transfer-operator eigenvalue γ₁(L) > 0 (a spectral gap at fixed L) is a
-possible interpretation of the bulk exponential: the corridor physics would
-renormalise γ₁(L) ~ ln L/L² rather than destroy the gap. This remains a
-conjecture — the observed deep-tail slowing (§4.1) means the true t→∞
-asymptotic, a pure exponential versus a corridor-trapped heavy tail, is not
-resolved by these data; question (i) is answered only over the bulk range
-(down to P ~ 10⁻³–10⁻⁵). The multi-scale structure (fast near-wall component,
-slow bulk) produces mild stretched-exponential corrections (β ≈ 0.88) but no
-qualitatively different long-time shape within the resolved range.
+**Why P(t) is near-exponential over the bulk range — and what happens beyond.**
+A leading transfer-operator eigenvalue γ₁(L) > 0 (a spectral gap at fixed L) is
+a possible interpretation of the bulk near-exponential (stretched β ≈ 0.95–0.99
+for the slab): the corridor physics would renormalise γ₁(L) ~ ln L/L² rather
+than destroy the gap. This remains a conjecture. For the **open slab** the gap
+does not survive to t→∞: the y-periodic vertical channels trap particles with
+near-zero x-velocity, the survival develops a heavy tail P(t) ≳ C/t (§4.1), and
+the population mean exit time diverges (logarithmically) with asymptotic rate 0
+— the spectral-gap picture holds only over the bulk range (down to
+P ~ 10⁻³–10⁻⁵). For the **square box** (four absorbing walls, finite mean) the
+tail is a pre-asymptotic stretched correction (β ≈ 0.88–0.91 wide-window), not
+a divergence. In both geometries the family law γ ~ ln L/L² is a statement
+about the reciprocal mean exit time (a finite-window observable) and is robust
+to using the windowed ln P slope instead (§4.2, §4.4).
 
 **Relation to Larralde et al. (1998).** Their injection ensemble measures the
 mean residence time of particles *incident from the boundary*, dominated by
@@ -400,12 +475,15 @@ the slow escape mode. Both are reproduced in §4.3/§4.6.
 ## 6. Conclusions
 
 1. At fixed L the survival probability of the open infinite-horizon Lorentz gas
-   **remains exponential** in t over the bulk range (resolved down to
-   P ~ 10⁻³ at N = 5×10⁴, and the rate is flat to ≲6% there), with two mild
-   corrections: an early fast transient (near-wall/channel initial conditions,
-   effective stretched exponent β ≈ 0.88) and a corridor-trapped residual that
-   slows the local rate below P ~ 10⁻³ (ts: 1516 → 4097 by P ~ 4×10⁻⁵ at
-   N = 4×10⁵) but carries little mass.
+   is **near-exponential over the bulk range** (stretched β ≈ 0.95–0.99 for the
+   slab; resolved down to P ~ 2×10⁻³ at N = 5×10⁴, rate flat to ≲6% there).
+   Beyond the bulk, the y-periodic vertical channels produce a corridor-trapped
+   heavy tail: a power law beats the exponential below P ~ 4×10⁻⁴ and the local
+   rate slows (ts/τ̄: 1.23 → 3.42 by P ~ 10⁻⁵ at N = 4×10⁵). The tail
+   P(t) ≳ C/t is non-integrable, so the **population mean exit time diverges
+   (logarithmically) and the asymptotic escape rate is 0**; the tabulated τ̄ is
+   a finite-N truncated sample mean, reported with finite-window rates and
+   truncated means (§4.1).
 2. The escape rate crosses over from the finite-horizon γ ~ 1/L² to the
    infinite-horizon regime: the family γ = A·L⁻²·(ln L)^p with a logarithmic
    correction is strongly supported — a pure L⁻² law is decisively rejected
@@ -449,6 +527,11 @@ All code, data and figures in `PC-15761/`:
 * `lorentz_open.py` — simulators (slab, square box, Lévy flights);
 * `production.py` — campaign runner (resume support);
 * `analysis.py`, `plot_figs.py` — analysis and figures;
+* `model_compare.py` — γ(L) family model comparison (log-space LS + AICc);
+* `fix_deeptail_fit.py` — §4.1 deep-tail windowed fits (exponential vs power
+  law, free amplitudes); reads `runs/deeptail_w15_L50_N4e5.npz`;
 * `test_reference.py`, `test_verify3.py`, `test_verify4.py` — validation;
-* `runs/*.npz` — raw output (per-run exit times, sides, flight histograms);
+* `runs/deeptail_w15_L50_N4e5.npz` — the N = 4×10⁵ deep-tail probe of §4.1
+  (per-run exit times); the full campaign raw output is regenerable with
+  `production.py` and is summarised in `results.json`;
 * `results.json`, `figs/*.png` — analysis output.
