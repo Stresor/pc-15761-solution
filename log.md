@@ -325,3 +325,59 @@ Remaining (updated Dec 26 02:15):
   folder was renamed mid-session by the user, PC-15761 ->
   p15761_lorentz_gas_survival (no content changes). Staging dir
   _gist_stage removed after upload verification.
+
+## Phase 9 — maintainer revision 1 (2026-12-29)
+
+- Maintainer (Schuture) revision-1 feedback on issue #11129, three points:
+  (1) square box — distinguish the reciprocal mean 1/tau-bar from the long-time
+  escape exponent (relabel, or add slope estimates with window sensitivity +
+  uncertainty); (2) slab w=1.5 — the y-periodic vertical corridors give zero
+  asymptotic escape rate and infinite mean exit time, so report finite-window
+  rates / truncated means instead of a population mean +/- sem; (3) square
+  P(t) — compare models with the same amplitude convention, or withdraw the
+  "exponential fits best at L=128/256" claim.
+- Local diagnostics (not pushed): diag_review5.py (slope tables; family fits on
+  mean-vs-slope observables; truncated means; SEM inflation; corridor widths),
+  diag_review3.py (matched-amplitude refits, square L=16..256 + slab L=25..800,
+  3 windows each), fix_deeptail_fit.py (grid-based deep-tail exp-vs-power
+  comparison, rewritten this pass). All three points confirmed:
+  (1) square slope/(1/tau-bar) = 0.75-0.78 over P in [0.03,0.1], nearly
+  L-independent; a resampling CI on a deeper window excludes 1/tau-bar. The
+  square is a four-wall box -> population mean FINITE; slope < 1/tau-bar is the
+  stretched (beta<1) shape (pre-asymptotic), not corridor divergence. Family
+  exponent robust to the observable: b = 1.757-1.762, p = 0.96-0.98 on windowed
+  slopes vs b = 1.746 +/- 0.019, p = 1.025 on 1/tau-bar.
+  (2) slab w=1.5 corridor open width dx-2 = 1.031 (~34% of area); y-periodic ->
+  infinite channels -> P >~ C/t -> population mean diverges (logarithmically),
+  asymptotic rate 0. Deep-tail probe (N=4e5, L=50): exponential-like bulk rate
+  (ts/tau-bar 1.13-1.18) to P~2e-3, then a power law beats the exponential below
+  P~4e-4 (crossover) and the local rate slows (ts/tau-bar 1.23 -> 3.42 by
+  P~1e-5). Truncated means never plateau below tau-bar (L=800: 6.9e4 -> 1.9e5
+  -> 2.0e5 vs tau-bar 2.0e5); SEM inflated (1.16% vs 1/sqrt(N) = 1.0%).
+  (3) matched-amplitude refits: the stretched form beats the exponential in ALL
+  33 cells (15 square + 18 slab); square wide-window beta ~ 0.88-0.91. The
+  "exponential best at L>=128" claim was a pinned-amplitude artifact (exp fit
+  with free amplitude vs stretch pinned at P(0)=0.999) -> WITHDRAWN.
+- solution.md edits (this revision): §1(i)/(ii) reframe (near-exponential bulk +
+  corridor heavy tail + divergent mean; exponents robust to the rate observable);
+  §2 observables (tau-bar = sample mean, finite-window; truncated means + slopes
+  also reported); §4.1 (tau-bar relabel; matched-convention bulk shape; new
+  deep-tail exp-vs-power table; corridor mechanism; truncated means); §4.2
+  (tau-bar relabel + slope-robustness paragraph); §4.4 (dropped the "P(t) best
+  fit" column; retraction of "exp best at L>=128"; slope-vs-1/tau-bar +
+  finite-mean note); §5 (reframed "why near-exponential": spectral gap only over
+  the bulk range; for the slab it does not survive to t->inf); §6 conclusion 1
+  (near-exponential bulk + corridor tail + divergent mean); §8 (added
+  model_compare.py, fix_deeptail_fit.py, deeptail npz to reproducibility).
+- analysis.py: fit_P() now fits the stretched exponential with a FREE amplitude
+  (matched to the exponential), not pinned at P(0)=0.999 — the root-cause fix for
+  point (3). Sanity-tested: recovers beta=0.900, ts=100 on synthetic stretched
+  data (stretch rmse 0.0 < exp 0.034) and beta=1.000 on synthetic exponential
+  data. results.json P_fits predate the fix but are no longer cited (the §4.4
+  column is removed); the gamma family fits are unaffected.
+- fix_deeptail_fit.py rewritten (grid-based, 2000-pt log grid, exp-vs-power theta
+  comparison, deeper windows, repo-relative paths) — authoritative deep-tail
+  script for §4.1. Uploaded runs/deeptail_w15_L50_N4e5.npz (3.09 MB) for §4.1
+  reproducibility.
+- English reply + /recheck on issue #11129 acknowledging all three points and
+  pointing to the revised submission.
